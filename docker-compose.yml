@@ -1,0 +1,23 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./:/app
+    user: "1000:1000"
+
+  claude-code:
+    build:
+      context: .
+      dockerfile: Dockerfile.claude
+    volumes:
+      - ./:/workspace
+      - claude-data:/home/nodeuser/.local
+    working_dir: /workspace
+    user: "1000:1000"
+    stdin_open: true
+    tty: true
+
+volumes:
+  claude-data:
