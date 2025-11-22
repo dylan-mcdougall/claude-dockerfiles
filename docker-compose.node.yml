@@ -10,7 +10,7 @@ services:
   claude-code:
     build:
       context: .
-      dockerfile: Dockerfile.claude
+      dockerfile: Dockerfile.claude.node
     volumes:
       - ./:/workspace
       - claude-data:/home/nodeuser/.local

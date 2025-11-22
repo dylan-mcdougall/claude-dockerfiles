@@ -14,7 +14,7 @@ services:
   claude-code:
     build:
       context: .
-      dockerfile: Dockerfile.claude
+      dockerfile: Dockerfile.claude.python
     volumes:
       - ./:/workspace
       - claude-data:/home/pyuser/.local
